@@ -82,24 +82,19 @@ xray uuid
 
 ### 生成 VLESS Encryption 参数
 
-VLESS Encryption 使用 ML-KEM-768 + X25519 混合加密。
+VLESS Encryption 使用 ML-KEM-768 加密 选择 Authentication: ML-KEM-768, Post-Quantum 这一对
 
 执行 
 ```bash
-xray x25519
+xray vlessenc
 ```
-获取PrivateKey 和 Password (PublicKey)
 
-执行
-```bash
-xray mlkem768
-```
-获取 Seed 和 Client
+获取 decryption 和 encryption
 
 配置按以下格式填写：
 
-* 服务端 ```"decryption": "mlkem768x25519plus.native.600s.PrivateKey.Seed"```
-* 客户端 ```"encryption": "mlkem768x25519plus.native.0rtt.Password.Client"```
+* 服务端 ```"decryption": "mlkem768x25519plus.native.600s.Seed"```
+* 客户端 ```"encryption": "mlkem768x25519plus.native.0rtt.Client"```
 
 详细说明：
 
