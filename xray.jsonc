@@ -17,8 +17,7 @@
   },
   "inbounds": [
     {
-      "listen": "127.0.0.1",
-      "port": 10001,
+      "listen": "/dev/shm/xrxh.socket,0666",
       "protocol": "vless",
       "settings": {
         "clients": [
@@ -29,13 +28,13 @@
             "level": 0
           }
         ],
-        "decryption": "mlkem768x25519plus.native.600s.X25519-PrivateKey.ML-KEM-768-Seed."  //执行"xray x25519"生成X25519-PrivateKey 执行"xray mlkem768" 生成ML-KEM-768-Seed 
+        "decryption": "mlkem768x25519plus.native.600s.ML-KEM-768-Seed."  //执行"xray mlkem768" 生成ML-KEM-768-Seed 
       },
       "streamSettings": {
         "network": "xhttp",
         "xhttpSettings": {
           "host": "",
-          "mode": "auto",    //这里建议设置为auto兼容3种模式
+          "mode": "auto",    //这里建议设置为auto兼容 packet-up stream-up stream-one 3种模式
           "path": "/xhttp-path"
         }
       }

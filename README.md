@@ -15,19 +15,21 @@
 在服务器执行
 
 生成 UUID：  
-xray uuid  
+执行 $xray uuid  
 
 生成 VLESSENC配置 具体介绍见发布页 
-先执行 xray x25519 获取PrivateKey 和 Password (PublicKey)
-再执行 xray mlkem768 获取 Seed 和 Client
-服务端 "decryption": "mlkem768x25519plus.native.600s.PrivateKey.Seed"
-客户端 "encryption": "mlkem768x25519plus.native.0rtt.Password.Client"
+执行 $xray vlessenc  
+选择 Authentication: ML-KEM-768, Post-Quantum 这一对
+服务端填入 "decryption": "mlkem768x25519plus.native.600s.MLKEM768Seed"
+客户端填入 "encryption": "mlkem768x25519plus.native.0rtt.MLKEM768Client"
 
 生成 Reality 密钥：  
-xray x25519  
+执行 $xray x25519  
 
 生成 shortId：  
-openssl rand -hex 8
+执行 $openssl rand -hex 8
+
+注 : $ 符号后为命令内容
 ```
 
 ## License
